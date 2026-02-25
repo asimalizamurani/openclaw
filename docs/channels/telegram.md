@@ -72,6 +72,38 @@ openclaw pairing approve telegram <CODE>
 Token resolution order is account-aware. In practice, config values win over env fallback, and `TELEGRAM_BOT_TOKEN` only applies to the default account.
 </Note>
 
+## Personal computer control from Telegram
+
+If you run OpenClaw on your own machine and want Telegram to be your remote control channel, use a strict allowlist profile.
+
+```json5
+{
+  channels: {
+    telegram: {
+      enabled: true,
+      botToken: "123:abc",
+      dmPolicy: "allowlist",
+      allowFrom: ["123456789"],
+      groups: {
+        "*": {
+          requireMention: true,
+          groupPolicy: "allowlist",
+          groupAllowFrom: ["123456789"],
+        },
+      },
+    },
+  },
+}
+```
+
+Recommended hardening for this setup:
+
+- Keep `allowFrom` and `groupAllowFrom` to your own numeric Telegram user ID.
+- Keep `requireMention: true` in groups so passive chat does not trigger actions.
+- Run the gateway on your local host and avoid exposing it directly to the public internet.
+- Review command and tool permissions before enabling workflows that can modify local files or execute shell actions.
+- If you need unattended automation, create a dedicated low-privilege OS account for OpenClaw instead of using your daily admin account.
+
 ## Telegram side settings
 
 <AccordionGroup>
